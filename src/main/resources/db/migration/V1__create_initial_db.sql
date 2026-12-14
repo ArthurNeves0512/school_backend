@@ -1,21 +1,20 @@
 SET search_path TO school;
 
-CREATE TABLE STUDENT (
+CREATE TABLE IF NOT EXISTS STUDENT(
     id uuid PRIMARY KEY,
-    registration_number varchar(10),
-    name text,
-    cpf char(11)
+    registration_number varchar(10) unique not null,
+    name text not null,
+    cpf char(11) unique not null
 );
 
-CREATE TABLE CLASSROOM (
+CREATE TABLE IF NOT EXISTS CLASSROOM(
     id uuid PRIMARY KEY,
-    class_name text,
-    room varchar(8)
+    room_number varchar(10) unique not null
 );
 
-CREATE TABLE TEACHER (
+CREATE TABLE IF NOT EXISTS TEACHER(
     id uuid PRIMARY KEY,
-    name text,
-    cpf char(11),
+    name text not null,
+    cpf char(11) not null unique,
     birth_date date
 );

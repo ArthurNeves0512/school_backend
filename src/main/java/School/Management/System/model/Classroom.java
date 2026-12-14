@@ -13,8 +13,8 @@ public class Classroom {
     @GeneratedValue(strategy = GenerationType.UUID)
     public UUID id;
 
-    public String className;
+    @Column(name = "room_number",nullable = false,unique = true)
+    public String  rooomNumber;
 
-    public String room;
 
 }
