@@ -18,18 +18,23 @@ import java.util.UUID;
 public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    public UUID id;
+    private UUID id;
 
     @Column(name = "registration_number",nullable = false,unique = true)
-    public String registrationNumber;
+    private String registrationNumber;
 
     @Column(name = "name",nullable = false)
-    public String name;
+    private String name;
 
     @Column(name = "cpf",length = 11, nullable = false,unique = true,
             columnDefinition = "VARCHAR(11)")
-    public String cpf;
+    private String cpf;
 
     @Enumerated(EnumType.STRING)
-    public Genre genre;
+    private Genre genre;
+
+    @ManyToOne(fetch = FetchType.LAZY,optional = false)
+    @JoinColumn(name = "classroom_fk",nullable = false)
+    private Classroom classroomFk;
+
 }
